@@ -88,12 +88,13 @@ class _Evaluator(Transformer):
     def sort_call(self, children):
         """Сортирует числовой массив или массив из константы."""
         argument = children[0]
-        if isinstance(argument, str):
-            if argument not in self.constants:
+        if not isinstance(argument, list):
+            name = str(argument)
+            if name not in self.constants:
                 raise ConfigEvaluationError(
-                    f"Неизвестная константа: {argument}"
+                    f"Неизвестная константа: {name}"
                 )
-            argument = deepcopy(self.constants[argument])
+            argument = deepcopy(self.constants[name])
         if not isinstance(argument, list):
             raise ConfigEvaluationError(
                 "sort() ожидает массив чисел"
