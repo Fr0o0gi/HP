@@ -47,7 +47,7 @@ class _Evaluator(Transformer):
 
     def array(self, children):
         """Создаёт список из элементов массива."""
-        return list(children)
+        return [item for item in children if item is not None]
 
     def pair(self, children):
         """Возвращает пару ключ-значение словаря."""
